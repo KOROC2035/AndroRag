@@ -1,0 +1,10 @@
+# Python
+**/venv/
+**/mon_env/
+**/__pycache__/
+*.pyc
+**/.env
+
+# Node
+**/node_modules/
+frontend/dist/

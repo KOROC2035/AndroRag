@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+/* --- 1. Police Modernisée (User doit l'importer dans l'HTML ou ici) --- */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+/* --- 2. La ligne magique pour forcer le Dark Mode avec le bouton --- */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* --- 3. Définition du Thème de Marque Premium (UpSell Palette) --- */
+@theme {
+  --font-family-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+
+  /* Palette principale (basée sur le logo) */
+  --color-brand-midnight: #0b132a; /* Bleu nuit profond du logo (Background sombre) */
+  --color-brand-teal-mid: #14b8a6; /* Sarcelle moyen du logo (Interaction) */
+  --color-brand-teal-bright: #2dd4bf; /* Sarcelle brillant/Turquoise du logo (Accents) */
+
+  /* Palette de soutien (neutres raffinés pour mode clair) */
+  --color-slate-50: #f8fafc; /* Fond clair */
+  --color-slate-100: #f1f5f9; /* Bulle/Input clair */
+  --color-slate-200: #e2e8f0; /* Bordure clair */
+  --color-slate-700: #334155; /* Texte clair hint */
+  --color-slate-900: #0f172a; /* Texte clair principal */
+
+  /* Ombres portées raffinées (pour le glassmorphism) */
+  --shadow-sm-brand: 0 1px 2px 0 rgba(20, 184, 166, 0.05); /* Ombre turquoise subtile */
+  --shadow-lg-brand: 0 10px 15px -3px rgba(20, 184, 166, 0.1), 0 4px 6px -4px rgba(20, 184, 166, 0.05); /* Ombre brand plus marquée */
+}
+
+/* Base pour des transitions fluides et police globale */
+body {
+  @apply transition-colors duration-300 ease-in-out font-sans;
+}
+
+/* Personnalisation de la barre de défilement (custom-scrollbar) */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.custom-scrollbar::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  @apply bg-slate-300 dark:bg-slate-700 rounded-full;
+}
+
+/* --- FORMATAGE DU MARKDOWN DE L'IA --- */
+.markdown-content p { 
+  @apply mb-3 last:mb-0; 
+}
+.markdown-content h1, .markdown-content h2, .markdown-content h3 { 
+  @apply font-bold mt-5 mb-2 text-brand-teal-bright dark:text-brand-teal-mid; 
+}
+.markdown-content h1 { @apply text-lg uppercase tracking-wide; }
+.markdown-content h2 { @apply text-base; }
+.markdown-content ul { 
+  @apply list-disc pl-5 mb-3 space-y-1 marker:text-brand-teal-bright; 
+}
+.markdown-content ol { 
+  @apply list-decimal pl-5 mb-3 space-y-1 marker:text-brand-teal-bright font-medium; 
+}
+.markdown-content strong { 
+  @apply font-bold opacity-100; 
+}
+.markdown-content a {
+  @apply text-brand-teal-bright underline hover:opacity-80 transition-opacity;
+}
