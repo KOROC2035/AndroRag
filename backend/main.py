@@ -19,7 +19,7 @@ app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
 
 allowed_origins = [
     os.getenv("FRONTEND_URL", "http://localhost:5173"),
-    "http://localhost:5173",
+    "https://andro-rag.vercel.ap",
 ]
 
 app.add_middleware(
